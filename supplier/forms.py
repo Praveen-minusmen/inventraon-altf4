@@ -27,8 +27,8 @@ class SupplierRegistrationForm(UserCreationForm):
     phone_number = forms.CharField(max_length=20, required=True)
     key_services = forms.CharField(widget=forms.Textarea, required=True)
     email = forms.EmailField(required=True)
-    wallet_address = forms.CharField(max_length=42, required=True, 
-                                   label="Ethereum Wallet Address (0x...)")
+    wallet_address = forms.CharField(max_length=100, required=True, 
+                                   label="UPI ID (e.g., username@paytm, phone@upi)")
     
     COMMODITY_GROUP_CHOICES = [
         ('Agricultural Raw Materials', [

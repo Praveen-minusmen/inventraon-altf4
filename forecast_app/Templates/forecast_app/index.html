@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Universal Supplier Delay Forecast{% endblock %}
+
+{% block content %}
+<h1 class="text-center mb-4">Universal Supplier Delay Forecast</h1>
+
+<form method="POST" enctype="multipart/form-data" class="mb-5">
+    {% csrf_token %}
+    <div class="input-group">
+        <input type="file" name="file" accept=".csv" class="form-control" required>
+        <button class="btn btn-primary" type="submit">Upload & Analyze</button>
+    </div>
+</form>
+
+{% if error_msg %}
+<div class="alert alert-danger">{{ error_msg }}</div>
+{% endif %}
+
+{% if suppliers %}
+<h3>📊 Uploaded Supplier Data</h3>
+<div class="table-responsive">
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Order ID</th>
+                <th>Order Date</th>
+                <th>Supplier</th>
+                <th>Item</th>
+                <th>Quantity</th>
+                <th>Distance (km)</th>
+                <th>Expected Days</th>
+                <th>Delay %</th>
+                <th>Delay Days</th>
+                <th>On Time</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for supplier in suppliers %}
+            <tr>
+                <td>{{ supplier.order_id }}</td>
+                <td>{{ supplier.order_date }}</td>
+                <td>{{ supplier.supplier }}</td>
+                <td>{{ supplier.item }}</td>
+                <td>{{ supplier.quantity }}</td>
+                <td>{{ supplier.distance_km|floatformat:2 }}</td>
+                <td>{{ supplier.expected_delivery_days }}</td>
+                <td>{{ supplier.delay_percentage|floatformat:2 }}%</td>
+                <td>{{ supplier.delay_days|floatformat:2 }}</td>
+                <td>
+                    {% if supplier.on_time_delivery %}
+                        <span class="badge bg-success">Yes</span>
+                    {% else %}
+                        <span class="badge bg-danger">No</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<h3 class="mt-5">✅ Recommended Suppliers (Least Delay)</h3>
+<table class="table table-success table-bordered">
+    <thead>
+        <tr>
+            <th>Item Name</th>
+            <th>Best Supplier</th>
+            <th>Delay %</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for supplier in best_suppliers %}
+        <tr>
+            <td>{{ supplier.item_name }}</td>
+            <td>{{ supplier.best_supplier }}</td>
+            <td>{{ supplier.delay_pct|floatformat:2 }}%</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endif %}
+{% endblock %}

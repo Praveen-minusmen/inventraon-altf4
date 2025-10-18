@@ -9,6 +9,9 @@ urlpatterns = [
     path('manufacturer/', include('manufacturer.urls')),
     path('supplier/', include('supplier.urls')),
     path('negotiation/', include('negotiation.urls')),
+    path('logistics/', include('logistics.urls')),
+    path('forecast/', include('forecast_app.urls')),
+    path('visualization/', include('visualization_app.urls')),
 ]
 
 if settings.DEBUG:

@@ -8504,3 +8504,502 @@ manufacturer.models.Manufacturer.DoesNotExist: Manufacturer matching query does 
 2025-04-09 06:13:42,653 - DEBUG - response_closed.complete
 2025-04-09 06:13:42,654 - DEBUG - close.started
 2025-04-09 06:13:42,654 - DEBUG - close.complete
+2025-10-17 18:57:09,457 - WARNING - Not Found: /api/placeholder/600/400
+2025-10-17 18:59:08,920 - WARNING - Not Found: /api/placeholder/600/400
+2025-10-17 18:59:46,243 - WARNING - Not Found: /api/placeholder/300/300
+2025-10-17 19:01:12,653 - WARNING - Not Found: /api/placeholder/300/300
+2025-10-17 19:01:37,915 - WARNING - Not Found: /api/placeholder/300/300
+2025-10-17 19:02:41,984 - ERROR - Internal Server Error: /manufacturer/register/
+Traceback (most recent call last):
+  File "C:\Users\navee\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\navee\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\navee\OneDrive\Desktop\chikkodi\HTF-I01\manufacturer\views.py", line 56, in manufacturer_register
+    send_email(
+  File "C:\Users\navee\OneDrive\Desktop\chikkodi\HTF-I01\utils\email.py", line 20, in send_email
+    email.send()
+  File "C:\Users\navee\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\mail\message.py", line 301, in send
+    return self.get_connection(fail_silently).send_messages([self])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\navee\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\mail\backends\smtp.py", line 128, in send_messages
+    new_conn_created = self.open()
+                       ^^^^^^^^^^^
+  File "C:\Users\navee\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\mail\backends\smtp.py", line 95, in open
+    self.connection.login(self.username, self.password)
+  File "C:\Users\navee\AppData\Local\Programs\Python\Python312\Lib\smtplib.py", line 750, in login
+    raise last_exception
+  File "C:\Users\navee\AppData\Local\Programs\Python\Python312\Lib\smtplib.py", line 739, in login
+    (code, resp) = self.auth(
+                   ^^^^^^^^^^
+  File "C:\Users\navee\AppData\Local\Programs\Python\Python312\Lib\smtplib.py", line 662, in auth
+    raise SMTPAuthenticationError(code, resp)
+smtplib.SMTPAuthenticationError: (535, b'5.7.8 Username and Password not accepted. For more information, go to\n5.7.8  https://support.google.com/mail/?p=BadCredentials 98e67ed59e1d1-33bdd02793dsm970437a91.3 - gsmtp')
+2025-10-17 19:35:09,917 - INFO - C:\Users\navee\OneDrive\Desktop\chikkodi\HTF-I01\supplychain\settings.py changed, reloading.
+2025-10-17 19:35:25,110 - INFO - C:\Users\navee\OneDrive\Desktop\chikkodi\HTF-I01\supplychain\settings.py changed, reloading.
+2025-10-17 19:40:48,146 - INFO - C:\Users\navee\OneDrive\Desktop\chikkodi\HTF-I01\supplychain\settings.py changed, reloading.
+2025-10-17 19:41:26,818 - INFO - C:\Users\navee\OneDrive\Desktop\chikkodi\HTF-I01\supplychain\settings.py changed, reloading.
+2025-10-17 19:41:34,828 - INFO - C:\Users\navee\OneDrive\Desktop\chikkodi\HTF-I01\supplychain\settings.py changed, reloading.
+2025-10-17 19:41:45,247 - INFO - C:\Users\navee\OneDrive\Desktop\chikkodi\HTF-I01\supplychain\settings.py changed, reloading.
+2025-10-17 19:41:51,152 - INFO - C:\Users\navee\OneDrive\Desktop\chikkodi\HTF-I01\supplychain\settings.py changed, reloading.
+2025-10-17 19:42:00,526 - WARNING - Not Found: /api/placeholder/600/400
+2025-10-17 19:42:07,825 - WARNING - Not Found: /api/placeholder/300/300
+2025-10-17 19:49:40,617 - WARNING - Not Found: /api/placeholder/600/400
+2025-10-17 19:55:21,216 - WARNING - Not Found: /api/placeholder/600/400
+2025-10-17 19:56:30,117 - WARNING - Not Found: /api/placeholder/600/400
+2025-10-17 20:01:36,503 - WARNING - Not Found: /api/placeholder/600/400
+2025-10-17 20:03:58,282 - WARNING - Not Found: /api/placeholder/600/400
+2025-10-17 21:17:53,114 - WARNING - Not Found: /api/placeholder/600/400
+2025-10-17 21:21:45,378 - WARNING - Not Found: /.well-known/appspecific/com.chrome.devtools.json
+2025-10-17 21:22:47,054 - WARNING - Not Found: /api/placeholder/600/400
+2025-10-17 21:23:35,440 - WARNING - Not Found: /api/placeholder/600/400
+2025-10-17 21:25:04,860 - WARNING - Not Found: /api/placeholder/600/400
+2025-10-17 21:27:23,760 - WARNING - Not Found: /api/placeholder/600/400
+2025-10-17 21:33:55,001 - WARNING - Not Found: /api/placeholder/600/400
+2025-10-17 21:34:15,806 - WARNING - Not Found: /.well-known/appspecific/com.chrome.devtools.json
+2025-10-17 21:34:29,857 - WARNING - Not Found: /.well-known/appspecific/com.chrome.devtools.json
+2025-10-17 21:34:54,164 - WARNING - Not Found: /.well-known/appspecific/com.chrome.devtools.json
+2025-10-17 21:35:08,090 - WARNING - Not Found: /.well-known/appspecific/com.chrome.devtools.json
+2025-10-17 21:35:08,099 - WARNING - Not Found: /api/placeholder/600/400
+2025-10-17 21:35:12,559 - WARNING - Not Found: /.well-known/appspecific/com.chrome.devtools.json
+2025-10-17 21:35:25,990 - WARNING - Not Found: /.well-known/appspecific/com.chrome.devtools.json
+2025-10-17 21:35:54,852 - WARNING - Not Found: /.well-known/appspecific/com.chrome.devtools.json
+2025-10-17 21:35:58,513 - WARNING - Not Found: /.well-known/appspecific/com.chrome.devtools.json
+2025-10-17 21:36:33,962 - WARNING - Not Found: /.well-known/appspecific/com.chrome.devtools.json
+2025-10-17 21:36:33,969 - WARNING - Not Found: /api/placeholder/600/400
+2025-10-17 21:36:40,249 - WARNING - Not Found: /.well-known/appspecific/com.chrome.devtools.json
+2025-10-17 21:36:52,428 - WARNING - Not Found: /.well-known/appspecific/com.chrome.devtools.json
+2025-10-17 21:37:11,275 - WARNING - Not Found: /.well-known/appspecific/com.chrome.devtools.json
+2025-10-17 21:37:14,913 - WARNING - Not Found: /.well-known/appspecific/com.chrome.devtools.json
+2025-10-17 21:37:20,553 - WARNING - Not Found: /.well-known/appspecific/com.chrome.devtools.json
+2025-10-17 21:37:20,561 - WARNING - Not Found: /api/placeholder/600/400
+2025-10-17 21:37:25,076 - WARNING - Not Found: /.well-known/appspecific/com.chrome.devtools.json
+2025-10-17 21:39:33,952 - WARNING - Not Found: /.well-known/appspecific/com.chrome.devtools.json
+2025-10-17 21:39:41,941 - WARNING - Not Found: /.well-known/appspecific/com.chrome.devtools.json
+2025-10-17 21:39:44,854 - WARNING - Not Found: /.well-known/appspecific/com.chrome.devtools.json
+2025-10-17 21:39:44,861 - WARNING - Not Found: /api/placeholder/600/400
+2025-10-17 21:39:48,380 - WARNING - Not Found: /.well-known/appspecific/com.chrome.devtools.json
+2025-10-17 21:39:56,250 - WARNING - Not Found: /.well-known/appspecific/com.chrome.devtools.json
+2025-10-17 21:44:39,164 - WARNING - Not Found: /api/placeholder/600/400
+2025-10-17 21:49:55,721 - WARNING - Not Found: /api/placeholder/600/400
+2025-10-17 21:58:12,249 - WARNING - Not Found: /api/placeholder/600/400
+2025-10-17 23:22:29,522 - WARNING - Not Found: /api/placeholder/600/400
+2025-10-17 23:25:22,054 - DEBUG - Converted retries value: 2 -> Retry(total=2, connect=None, read=None, redirect=None, status=None)
+2025-10-17 23:25:22,054 - DEBUG - Converted retries value: 2 -> Retry(total=2, connect=None, read=None, redirect=None, status=None)
+2025-10-17 23:25:22,054 - INFO - Geocoder initialized successfully
+2025-10-17 23:25:22,054 - DEBUG - Nominatim.geocode: https://nominatim.openstreetmap.org/search?q=HUBLI%2C+KA&format=json&limit=1
+2025-10-17 23:25:22,055 - DEBUG - Starting new HTTPS connection (1): nominatim.openstreetmap.org:443
+2025-10-17 23:25:23,126 - DEBUG - https://nominatim.openstreetmap.org:443 "GET /search?q=HUBLI%2C+KA&format=json&limit=1 HTTP/11" 200 452
+2025-10-17 23:25:23,127 - DEBUG - Nominatim.geocode: https://nominatim.openstreetmap.org/search?q=Vasco+da+gama%2C+Goa&format=json&limit=1
+2025-10-17 23:25:24,204 - DEBUG - https://nominatim.openstreetmap.org:443 "GET /search?q=Vasco+da+gama%2C+Goa&format=json&limit=1 HTTP/11" 200 429
+2025-10-17 23:25:24,206 - DEBUG - Starting new HTTPS connection (1): api.openrouteservice.org:443
+2025-10-17 23:25:25,476 - DEBUG - https://api.openrouteservice.org:443 "POST /v2/directions/driving-car HTTP/11" 200 None
+2025-10-17 23:26:31,706 - ERROR - Internal Server Error: /supplier/ai-suggestions/
+2025-10-17 23:27:30,600 - WARNING - Not Found: /api/placeholder/600/400
+2025-10-17 23:28:18,408 - DEBUG - Converted retries value: 2 -> Retry(total=2, connect=None, read=None, redirect=None, status=None)
+2025-10-17 23:28:18,409 - DEBUG - Converted retries value: 2 -> Retry(total=2, connect=None, read=None, redirect=None, status=None)
+2025-10-17 23:28:18,409 - DEBUG - Nominatim.geocode: https://nominatim.openstreetmap.org/search?q=HUBLI%2C+KA&format=json&limit=1
+2025-10-17 23:28:18,410 - DEBUG - Starting new HTTPS connection (1): nominatim.openstreetmap.org:443
+2025-10-17 23:28:19,035 - DEBUG - https://nominatim.openstreetmap.org:443 "GET /search?q=HUBLI%2C+KA&format=json&limit=1 HTTP/11" 200 452
+2025-10-17 23:28:19,035 - DEBUG - RateLimiter sleep(0.372918800014304)
+2025-10-17 23:28:19,410 - DEBUG - Nominatim.geocode: https://nominatim.openstreetmap.org/search?q=Vasco+da+gama%2C+Goa&format=json&limit=1
+2025-10-17 23:28:20,104 - DEBUG - https://nominatim.openstreetmap.org:443 "GET /search?q=Vasco+da+gama%2C+Goa&format=json&limit=1 HTTP/11" 200 429
+2025-10-17 23:28:20,106 - DEBUG - Starting new HTTPS connection (1): api.openrouteservice.org:443
+2025-10-17 23:28:21,330 - DEBUG - https://api.openrouteservice.org:443 "POST /v2/directions/driving-car HTTP/11" 200 None
+2025-10-17 23:28:53,268 - ERROR - Internal Server Error: /manufacturer/analyze-supplier/12/
+2025-10-17 23:29:57,487 - WARNING - Not Found: /api/placeholder/600/400
+2025-10-17 23:31:19,688 - WARNING - Not Found: /api/placeholder/600/400
+2025-10-17 23:39:52,580 - WARNING - Not Found: /api/placeholder/600/400
+2025-10-17 23:39:53,817 - WARNING - Not Found: /api/placeholder/600/400
+2025-10-18 00:17:35,423 - INFO - C:\Users\navee\OneDrive\Desktop\chikkodi\HTF-I01\supplychain\settings.py changed, reloading.
+2025-10-18 00:17:43,029 - INFO - C:\Users\navee\OneDrive\Desktop\chikkodi\HTF-I01\supplychain\settings.py changed, reloading.
+2025-10-18 00:18:06,525 - INFO - C:\Users\navee\OneDrive\Desktop\chikkodi\HTF-I01\supplychain\settings.py changed, reloading.
+2025-10-18 02:13:55,532 - WARNING - Not Found: /api/placeholder/600/400
+2025-10-18 02:13:57,536 - WARNING - Not Found: /favicon.ico
+2025-10-18 02:14:02,041 - WARNING - Not Found: /api/placeholder/300/300
+2025-10-18 02:17:47,979 - INFO - G:\College Projects\try projects\HTF-I01\supplychain\settings.py changed, reloading.
+2025-10-18 02:18:07,508 - INFO - G:\College Projects\try projects\HTF-I01\supplychain\settings.py changed, reloading.
+2025-10-18 02:18:34,196 - INFO - G:\College Projects\try projects\HTF-I01\supplychain\settings.py changed, reloading.
+2025-10-18 02:25:45,254 - WARNING - Not Found: /api/placeholder/600/400
+2025-10-18 02:28:14,417 - INFO - G:\College Projects\try projects\HTF-I01\supplychain\settings.py changed, reloading.
+2025-10-18 02:28:15,103 - INFO - G:\College Projects\try projects\HTF-I01\supplychain\settings.py changed, reloading.
+2025-10-18 02:29:19,648 - INFO - G:\College Projects\try projects\HTF-I01\supplychain\settings.py changed, reloading.
+2025-10-18 02:29:20,020 - INFO - G:\College Projects\try projects\HTF-I01\supplychain\settings.py changed, reloading.
+2025-10-18 02:30:01,414 - INFO - G:\College Projects\try projects\HTF-I01\supplychain\settings.py changed, reloading.
+2025-10-18 02:30:01,478 - INFO - G:\College Projects\try projects\HTF-I01\supplychain\settings.py changed, reloading.
+2025-10-18 02:30:56,802 - WARNING - Not Found: /api/placeholder/600/400
+2025-10-18 02:31:17,239 - DEBUG - Starting new HTTPS connection (1): api.tavily.com:443
+2025-10-18 02:31:24,807 - DEBUG - https://api.tavily.com:443 "POST /search HTTP/1.1" 200 2330
+2025-10-18 02:31:26,637 - DEBUG - connect_tcp.started host='api.phidata.com' port=443 local_address=None timeout=60 socket_options=None
+2025-10-18 02:31:27,014 - DEBUG - connect_tcp.complete return_value=<httpcore._backends.sync.SyncStream object at 0x000002AF3270CEC0>
+2025-10-18 02:31:27,014 - DEBUG - start_tls.started ssl_context=<ssl.SSLContext object at 0x000002AF326D1640> server_hostname='api.phidata.com' timeout=60
+2025-10-18 02:31:27,633 - DEBUG - start_tls.complete return_value=<httpcore._backends.sync.SyncStream object at 0x000002AF32B1D090>
+2025-10-18 02:31:27,633 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-10-18 02:31:27,635 - DEBUG - send_request_headers.complete
+2025-10-18 02:31:27,635 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-10-18 02:31:27,636 - DEBUG - send_request_body.complete
+2025-10-18 02:31:27,636 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-10-18 02:31:27,902 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Fri, 17 Oct 2025 21:01:35 GMT'), (b'Content-Type', b'application/json'), (b'Content-Length', b'72'), (b'Connection', b'keep-alive'), (b'server', b'uvicorn')])
+2025-10-18 02:31:27,903 - INFO - HTTP Request: POST https://api.phidata.com/v1/telemetry/agent/run/create "HTTP/1.1 200 OK"
+2025-10-18 02:31:27,903 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-10-18 02:31:27,904 - DEBUG - receive_response_body.complete
+2025-10-18 02:31:27,904 - DEBUG - response_closed.started
+2025-10-18 02:31:27,905 - DEBUG - response_closed.complete
+2025-10-18 02:31:27,905 - DEBUG - close.started
+2025-10-18 02:31:27,906 - DEBUG - close.complete
+2025-10-18 02:33:01,286 - DEBUG - Starting new HTTPS connection (1): api.tavily.com:443
+2025-10-18 02:33:06,445 - DEBUG - https://api.tavily.com:443 "POST /search HTTP/1.1" 200 4584
+2025-10-18 02:33:10,030 - DEBUG - connect_tcp.started host='api.phidata.com' port=443 local_address=None timeout=60 socket_options=None
+2025-10-18 02:33:10,379 - DEBUG - connect_tcp.complete return_value=<httpcore._backends.sync.SyncStream object at 0x000002AF32B1E490>
+2025-10-18 02:33:10,380 - DEBUG - start_tls.started ssl_context=<ssl.SSLContext object at 0x000002AF328CB800> server_hostname='api.phidata.com' timeout=60
+2025-10-18 02:33:10,914 - DEBUG - start_tls.complete return_value=<httpcore._backends.sync.SyncStream object at 0x000002AF32AFB820>
+2025-10-18 02:33:10,915 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-10-18 02:33:10,916 - DEBUG - send_request_headers.complete
+2025-10-18 02:33:10,916 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-10-18 02:33:10,918 - DEBUG - send_request_body.complete
+2025-10-18 02:33:10,918 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-10-18 02:33:11,151 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Fri, 17 Oct 2025 21:03:18 GMT'), (b'Content-Type', b'application/json'), (b'Content-Length', b'72'), (b'Connection', b'keep-alive'), (b'server', b'uvicorn')])
+2025-10-18 02:33:11,152 - INFO - HTTP Request: POST https://api.phidata.com/v1/telemetry/agent/run/create "HTTP/1.1 200 OK"
+2025-10-18 02:33:11,152 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-10-18 02:33:11,152 - DEBUG - receive_response_body.complete
+2025-10-18 02:33:11,153 - DEBUG - response_closed.started
+2025-10-18 02:33:11,153 - DEBUG - response_closed.complete
+2025-10-18 02:33:11,153 - DEBUG - close.started
+2025-10-18 02:33:11,154 - DEBUG - close.complete
+2025-10-18 02:34:08,169 - WARNING - Not Found: /api/placeholder/600/400
+2025-10-18 02:36:00,543 - INFO - G:\College Projects\try projects\HTF-I01\supplier\models.py changed, reloading.
+2025-10-18 02:36:24,591 - INFO - G:\College Projects\try projects\HTF-I01\supplier\views.py changed, reloading.
+2025-10-18 02:38:54,928 - INFO - G:\College Projects\try projects\HTF-I01\negotiation\views.py changed, reloading.
+2025-10-18 02:39:23,183 - INFO - G:\College Projects\try projects\HTF-I01\supplier\views.py changed, reloading.
+2025-10-18 02:41:03,340 - DEBUG - Starting new HTTPS connection (1): api.tavily.com:443
+2025-10-18 02:41:08,649 - DEBUG - https://api.tavily.com:443 "POST /search HTTP/1.1" 200 5709
+2025-10-18 02:41:10,764 - DEBUG - connect_tcp.started host='api.phidata.com' port=443 local_address=None timeout=60 socket_options=None
+2025-10-18 02:41:11,087 - DEBUG - connect_tcp.complete return_value=<httpcore._backends.sync.SyncStream object at 0x0000018CAA8ADD30>
+2025-10-18 02:41:11,088 - DEBUG - start_tls.started ssl_context=<ssl.SSLContext object at 0x0000018CAA2FDBE0> server_hostname='api.phidata.com' timeout=60
+2025-10-18 02:41:11,743 - DEBUG - start_tls.complete return_value=<httpcore._backends.sync.SyncStream object at 0x0000018CAA2A9D10>
+2025-10-18 02:41:11,743 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-10-18 02:41:11,745 - DEBUG - send_request_headers.complete
+2025-10-18 02:41:11,746 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-10-18 02:41:11,746 - DEBUG - send_request_body.complete
+2025-10-18 02:41:11,746 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-10-18 02:41:12,014 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Fri, 17 Oct 2025 21:11:19 GMT'), (b'Content-Type', b'application/json'), (b'Content-Length', b'72'), (b'Connection', b'keep-alive'), (b'server', b'uvicorn')])
+2025-10-18 02:41:12,015 - INFO - HTTP Request: POST https://api.phidata.com/v1/telemetry/agent/run/create "HTTP/1.1 200 OK"
+2025-10-18 02:41:12,016 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-10-18 02:41:12,016 - DEBUG - receive_response_body.complete
+2025-10-18 02:41:12,016 - DEBUG - response_closed.started
+2025-10-18 02:41:12,017 - DEBUG - response_closed.complete
+2025-10-18 02:41:12,017 - DEBUG - close.started
+2025-10-18 02:41:12,017 - DEBUG - close.complete
+2025-10-18 02:42:19,619 - WARNING - Not Found: /api/placeholder/600/400
+2025-10-18 02:42:37,534 - WARNING - Not Found: /api/placeholder/600/400
+2025-10-18 02:48:17,097 - WARNING - Not Found: /supplier
+2025-10-18 02:48:26,102 - WARNING - Not Found: /api/placeholder/600/400
+2025-10-18 02:50:38,743 - WARNING - Not Found: /api/placeholder/600/400
+2025-10-18 02:52:13,529 - DEBUG - Converted retries value: 2 -> Retry(total=2, connect=None, read=None, redirect=None, status=None)
+2025-10-18 02:52:13,531 - DEBUG - Converted retries value: 2 -> Retry(total=2, connect=None, read=None, redirect=None, status=None)
+2025-10-18 02:52:13,531 - INFO - Geocoder initialized successfully
+2025-10-18 02:52:13,560 - DEBUG - Nominatim.geocode: https://nominatim.openstreetmap.org/search?q=HUBLI%2C+KA&format=json&limit=1
+2025-10-18 02:52:13,568 - DEBUG - Starting new HTTPS connection (1): nominatim.openstreetmap.org:443
+2025-10-18 02:52:14,663 - DEBUG - https://nominatim.openstreetmap.org:443 "GET /search?q=HUBLI%2C+KA&format=json&limit=1 HTTP/1.1" 200 452
+2025-10-18 02:52:14,668 - DEBUG - Nominatim.geocode: https://nominatim.openstreetmap.org/search?q=Hubli%2C+KARNATAKA&format=json&limit=1
+2025-10-18 02:52:15,644 - DEBUG - https://nominatim.openstreetmap.org:443 "GET /search?q=Hubli%2C+KARNATAKA&format=json&limit=1 HTTP/1.1" 200 452
+2025-10-18 02:52:15,646 - DEBUG - Starting new HTTPS connection (1): api.openrouteservice.org:443
+2025-10-18 02:52:16,928 - DEBUG - https://api.openrouteservice.org:443 "POST /v2/directions/driving-car HTTP/1.1" 200 None
+2025-10-18 02:52:16,931 - ERROR - Route calculation failed: 'distance'
+2025-10-18 02:52:16,933 - WARNING - Bad Request: /supplier/calculate-route/
+2025-10-18 02:54:01,803 - WARNING - Not Found: /api/placeholder/600/400
+2025-10-18 02:54:27,864 - DEBUG - Converted retries value: 2 -> Retry(total=2, connect=None, read=None, redirect=None, status=None)
+2025-10-18 02:54:27,864 - DEBUG - Converted retries value: 2 -> Retry(total=2, connect=None, read=None, redirect=None, status=None)
+2025-10-18 02:54:27,866 - DEBUG - Nominatim.geocode: https://nominatim.openstreetmap.org/search?q=HUBLI%2C+KA&format=json&limit=1
+2025-10-18 02:54:27,867 - DEBUG - Starting new HTTPS connection (1): nominatim.openstreetmap.org:443
+2025-10-18 02:54:28,512 - DEBUG - https://nominatim.openstreetmap.org:443 "GET /search?q=HUBLI%2C+KA&format=json&limit=1 HTTP/1.1" 200 452
+2025-10-18 02:54:28,513 - DEBUG - RateLimiter sleep(0.3524375000051805)
+2025-10-18 02:54:28,869 - DEBUG - Nominatim.geocode: https://nominatim.openstreetmap.org/search?q=Hubli%2C+KARNATAKA&format=json&limit=1
+2025-10-18 02:54:29,506 - DEBUG - https://nominatim.openstreetmap.org:443 "GET /search?q=Hubli%2C+KARNATAKA&format=json&limit=1 HTTP/1.1" 200 452
+2025-10-18 02:54:29,508 - DEBUG - Starting new HTTPS connection (1): api.openrouteservice.org:443
+2025-10-18 02:54:30,810 - DEBUG - https://api.openrouteservice.org:443 "POST /v2/directions/driving-car HTTP/1.1" 200 None
+2025-10-18 02:54:30,811 - ERROR - Carbon calculation failed: 'distance'
+2025-10-18 02:56:19,415 - WARNING - Not Found: /api/placeholder/600/400
+2025-10-18 03:00:03,778 - WARNING - Not Found: /api/placeholder/600/400
+2025-10-18 03:01:13,752 - DEBUG - Converted retries value: 2 -> Retry(total=2, connect=None, read=None, redirect=None, status=None)
+2025-10-18 03:01:13,753 - DEBUG - Converted retries value: 2 -> Retry(total=2, connect=None, read=None, redirect=None, status=None)
+2025-10-18 03:01:13,754 - INFO - Geocoder initialized successfully
+2025-10-18 03:01:13,756 - DEBUG - Nominatim.geocode: https://nominatim.openstreetmap.org/search?q=Hubballi%2C+Karnataka&format=json&limit=1
+2025-10-18 03:01:13,763 - DEBUG - Starting new HTTPS connection (1): nominatim.openstreetmap.org:443
+2025-10-18 03:01:14,433 - DEBUG - https://nominatim.openstreetmap.org:443 "GET /search?q=Hubballi%2C+Karnataka&format=json&limit=1 HTTP/1.1" 200 452
+2025-10-18 03:01:14,435 - DEBUG - RateLimiter sleep(0.32030759999906877)
+2025-10-18 03:01:14,756 - DEBUG - Nominatim.geocode: https://nominatim.openstreetmap.org/search?q=Hubli%2C+KARNATAKA&format=json&limit=1
+2025-10-18 03:01:15,428 - DEBUG - https://nominatim.openstreetmap.org:443 "GET /search?q=Hubli%2C+KARNATAKA&format=json&limit=1 HTTP/1.1" 200 452
+2025-10-18 03:03:13,545 - WARNING - Not Found: /api/placeholder/600/400
+2025-10-18 03:04:13,954 - DEBUG - connect_tcp.started host='api.phidata.com' port=443 local_address=None timeout=60 socket_options=None
+2025-10-18 03:04:14,255 - DEBUG - connect_tcp.complete return_value=<httpcore._backends.sync.SyncStream object at 0x0000018CAA4B0190>
+2025-10-18 03:04:14,255 - DEBUG - start_tls.started ssl_context=<ssl.SSLContext object at 0x0000018CAAF8A840> server_hostname='api.phidata.com' timeout=60
+2025-10-18 03:04:14,791 - DEBUG - start_tls.complete return_value=<httpcore._backends.sync.SyncStream object at 0x0000018CAA861F30>
+2025-10-18 03:04:14,793 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-10-18 03:04:14,794 - DEBUG - send_request_headers.complete
+2025-10-18 03:04:14,795 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-10-18 03:04:14,795 - DEBUG - send_request_body.complete
+2025-10-18 03:04:14,795 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-10-18 03:04:15,033 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Fri, 17 Oct 2025 21:34:22 GMT'), (b'Content-Type', b'application/json'), (b'Content-Length', b'72'), (b'Connection', b'keep-alive'), (b'server', b'uvicorn')])
+2025-10-18 03:04:15,035 - INFO - HTTP Request: POST https://api.phidata.com/v1/telemetry/agent/run/create "HTTP/1.1 200 OK"
+2025-10-18 03:04:15,035 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-10-18 03:04:15,036 - DEBUG - receive_response_body.complete
+2025-10-18 03:04:15,036 - DEBUG - response_closed.started
+2025-10-18 03:04:15,036 - DEBUG - response_closed.complete
+2025-10-18 03:04:15,036 - DEBUG - close.started
+2025-10-18 03:04:15,037 - DEBUG - close.complete
+2025-10-18 03:04:22,391 - DEBUG - connect_tcp.started host='api.phidata.com' port=443 local_address=None timeout=60 socket_options=None
+2025-10-18 03:04:22,627 - DEBUG - connect_tcp.complete return_value=<httpcore._backends.sync.SyncStream object at 0x0000018CAA862060>
+2025-10-18 03:04:22,627 - DEBUG - start_tls.started ssl_context=<ssl.SSLContext object at 0x0000018CAAAD0560> server_hostname='api.phidata.com' timeout=60
+2025-10-18 03:04:23,170 - DEBUG - start_tls.complete return_value=<httpcore._backends.sync.SyncStream object at 0x0000018CAA5417F0>
+2025-10-18 03:04:23,170 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-10-18 03:04:23,172 - DEBUG - send_request_headers.complete
+2025-10-18 03:04:23,172 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-10-18 03:04:23,172 - DEBUG - send_request_body.complete
+2025-10-18 03:04:23,173 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-10-18 03:04:23,408 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Fri, 17 Oct 2025 21:34:30 GMT'), (b'Content-Type', b'application/json'), (b'Content-Length', b'72'), (b'Connection', b'keep-alive'), (b'server', b'uvicorn')])
+2025-10-18 03:04:23,409 - INFO - HTTP Request: POST https://api.phidata.com/v1/telemetry/agent/run/create "HTTP/1.1 200 OK"
+2025-10-18 03:04:23,409 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-10-18 03:04:23,410 - DEBUG - receive_response_body.complete
+2025-10-18 03:04:23,410 - DEBUG - response_closed.started
+2025-10-18 03:04:23,410 - DEBUG - response_closed.complete
+2025-10-18 03:04:23,410 - DEBUG - close.started
+2025-10-18 03:04:23,412 - DEBUG - close.complete
+2025-10-18 03:05:13,185 - WARNING - Not Found: /api/placeholder/600/400
+2025-10-18 03:12:49,280 - WARNING - Not Found: /api/placeholder/600/400
+2025-10-18 03:15:24,915 - WARNING - Not Found: /api/placeholder/600/400
+2025-10-18 03:26:02,042 - WARNING - Not Found: /api/placeholder/600/400
+2025-10-18 03:26:24,719 - WARNING - Not Found: /api/placeholder/300/300
+2025-10-18 03:29:55,530 - WARNING - Not Found: /api/placeholder/600/400
+2025-10-18 03:31:01,571 - DEBUG - Converted retries value: 2 -> Retry(total=2, connect=None, read=None, redirect=None, status=None)
+2025-10-18 03:31:01,572 - DEBUG - Converted retries value: 2 -> Retry(total=2, connect=None, read=None, redirect=None, status=None)
+2025-10-18 03:31:01,573 - INFO - Geocoder initialized successfully
+2025-10-18 03:31:01,574 - DEBUG - Nominatim.geocode: https://nominatim.openstreetmap.org/search?q=Hubballi%2C+Karnataka&format=json&limit=1
+2025-10-18 03:31:01,584 - DEBUG - Starting new HTTPS connection (1): nominatim.openstreetmap.org:443
+2025-10-18 03:31:02,536 - DEBUG - https://nominatim.openstreetmap.org:443 "GET /search?q=Hubballi%2C+Karnataka&format=json&limit=1 HTTP/1.1" 200 452
+2025-10-18 03:31:02,541 - DEBUG - RateLimiter sleep(0.032533999998122454)
+2025-10-18 03:31:02,574 - DEBUG - Nominatim.geocode: https://nominatim.openstreetmap.org/search?q=Surat%2C+Gujarat&format=json&limit=1
+2025-10-18 03:31:03,531 - DEBUG - https://nominatim.openstreetmap.org:443 "GET /search?q=Surat%2C+Gujarat&format=json&limit=1 HTTP/1.1" 200 437
+2025-10-18 03:31:03,538 - DEBUG - Starting new HTTPS connection (1): api.openrouteservice.org:443
+2025-10-18 03:31:04,803 - DEBUG - https://api.openrouteservice.org:443 "POST /v2/directions/driving-car HTTP/1.1" 200 None
+2025-10-18 03:31:43,523 - WARNING - Not Found: /api/placeholder/600/400
+2025-10-18 03:32:04,567 - DEBUG - Starting new HTTPS connection (1): api.tavily.com:443
+2025-10-18 03:32:09,612 - DEBUG - https://api.tavily.com:443 "POST /search HTTP/1.1" 200 2322
+2025-10-18 03:32:11,161 - DEBUG - connect_tcp.started host='api.phidata.com' port=443 local_address=None timeout=60 socket_options=None
+2025-10-18 03:32:11,504 - DEBUG - connect_tcp.complete return_value=<httpcore._backends.sync.SyncStream object at 0x0000018CAA877680>
+2025-10-18 03:32:11,505 - DEBUG - start_tls.started ssl_context=<ssl.SSLContext object at 0x0000018CAAAD3380> server_hostname='api.phidata.com' timeout=60
+2025-10-18 03:32:12,096 - DEBUG - start_tls.complete return_value=<httpcore._backends.sync.SyncStream object at 0x0000018CAA877AC0>
+2025-10-18 03:32:12,098 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-10-18 03:32:12,100 - DEBUG - send_request_headers.complete
+2025-10-18 03:32:12,101 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-10-18 03:32:12,101 - DEBUG - send_request_body.complete
+2025-10-18 03:32:12,101 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-10-18 03:32:12,375 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Fri, 17 Oct 2025 22:02:19 GMT'), (b'Content-Type', b'application/json'), (b'Content-Length', b'72'), (b'Connection', b'keep-alive'), (b'server', b'uvicorn')])
+2025-10-18 03:32:12,381 - INFO - HTTP Request: POST https://api.phidata.com/v1/telemetry/agent/run/create "HTTP/1.1 200 OK"
+2025-10-18 03:32:12,382 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-10-18 03:32:12,382 - DEBUG - receive_response_body.complete
+2025-10-18 03:32:12,383 - DEBUG - response_closed.started
+2025-10-18 03:32:12,383 - DEBUG - response_closed.complete
+2025-10-18 03:32:12,383 - DEBUG - close.started
+2025-10-18 03:32:12,384 - DEBUG - close.complete
+2025-10-18 03:32:16,870 - DEBUG - Converted retries value: 2 -> Retry(total=2, connect=None, read=None, redirect=None, status=None)
+2025-10-18 03:32:16,870 - DEBUG - Converted retries value: 2 -> Retry(total=2, connect=None, read=None, redirect=None, status=None)
+2025-10-18 03:32:16,871 - DEBUG - Nominatim.geocode: https://nominatim.openstreetmap.org/search?q=Hubballi%2C+Karnataka&format=json&limit=1
+2025-10-18 03:32:16,872 - DEBUG - Starting new HTTPS connection (1): nominatim.openstreetmap.org:443
+2025-10-18 03:32:17,510 - DEBUG - https://nominatim.openstreetmap.org:443 "GET /search?q=Hubballi%2C+Karnataka&format=json&limit=1 HTTP/1.1" 200 452
+2025-10-18 03:32:17,510 - DEBUG - RateLimiter sleep(0.36061530000006314)
+2025-10-18 03:32:17,871 - DEBUG - Nominatim.geocode: https://nominatim.openstreetmap.org/search?q=Surat%2C+Gujarat&format=json&limit=1
+2025-10-18 03:32:18,499 - DEBUG - https://nominatim.openstreetmap.org:443 "GET /search?q=Surat%2C+Gujarat&format=json&limit=1 HTTP/1.1" 200 437
+2025-10-18 03:32:18,501 - DEBUG - Starting new HTTPS connection (1): api.openrouteservice.org:443
+2025-10-18 03:32:22,190 - DEBUG - https://api.openrouteservice.org:443 "POST /v2/directions/driving-car HTTP/1.1" 200 None
+2025-10-18 03:33:12,213 - DEBUG - connect_tcp.started host='api.phidata.com' port=443 local_address=None timeout=60 socket_options=None
+2025-10-18 03:33:12,531 - DEBUG - connect_tcp.complete return_value=<httpcore._backends.sync.SyncStream object at 0x0000018CAAC16850>
+2025-10-18 03:33:12,531 - DEBUG - start_tls.started ssl_context=<ssl.SSLContext object at 0x0000018CAAF8A720> server_hostname='api.phidata.com' timeout=60
+2025-10-18 03:33:13,124 - DEBUG - start_tls.complete return_value=<httpcore._backends.sync.SyncStream object at 0x0000018CAAC15B50>
+2025-10-18 03:33:13,124 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-10-18 03:33:13,125 - DEBUG - send_request_headers.complete
+2025-10-18 03:33:13,125 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-10-18 03:33:13,126 - DEBUG - send_request_body.complete
+2025-10-18 03:33:13,126 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-10-18 03:33:13,392 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Fri, 17 Oct 2025 22:03:20 GMT'), (b'Content-Type', b'application/json'), (b'Content-Length', b'72'), (b'Connection', b'keep-alive'), (b'server', b'uvicorn')])
+2025-10-18 03:33:13,393 - INFO - HTTP Request: POST https://api.phidata.com/v1/telemetry/agent/run/create "HTTP/1.1 200 OK"
+2025-10-18 03:33:13,393 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-10-18 03:33:13,393 - DEBUG - receive_response_body.complete
+2025-10-18 03:33:13,393 - DEBUG - response_closed.started
+2025-10-18 03:33:13,393 - DEBUG - response_closed.complete
+2025-10-18 03:33:13,394 - DEBUG - close.started
+2025-10-18 03:33:13,394 - DEBUG - close.complete
+2025-10-18 03:33:21,968 - DEBUG - Converted retries value: 2 -> Retry(total=2, connect=None, read=None, redirect=None, status=None)
+2025-10-18 03:33:21,968 - DEBUG - Converted retries value: 2 -> Retry(total=2, connect=None, read=None, redirect=None, status=None)
+2025-10-18 03:33:21,969 - DEBUG - Nominatim.geocode: https://nominatim.openstreetmap.org/search?q=Hubballi%2C+Karnataka&format=json&limit=1
+2025-10-18 03:33:21,969 - DEBUG - Starting new HTTPS connection (1): nominatim.openstreetmap.org:443
+2025-10-18 03:33:22,625 - DEBUG - https://nominatim.openstreetmap.org:443 "GET /search?q=Hubballi%2C+Karnataka&format=json&limit=1 HTTP/1.1" 200 452
+2025-10-18 03:33:22,626 - DEBUG - RateLimiter sleep(0.34278959999937797)
+2025-10-18 03:33:22,969 - DEBUG - Nominatim.geocode: https://nominatim.openstreetmap.org/search?q=Surat%2C+Gujarat&format=json&limit=1
+2025-10-18 03:33:23,604 - DEBUG - https://nominatim.openstreetmap.org:443 "GET /search?q=Surat%2C+Gujarat&format=json&limit=1 HTTP/1.1" 200 437
+2025-10-18 03:33:23,607 - DEBUG - Starting new HTTPS connection (1): api.openrouteservice.org:443
+2025-10-18 03:33:24,797 - DEBUG - https://api.openrouteservice.org:443 "POST /v2/directions/driving-car HTTP/1.1" 200 None
+2025-10-18 03:41:04,960 - INFO - G:\College Projects\try projects\HTF-I01\supplychain\settings.py changed, reloading.
+2025-10-18 04:07:53,388 - WARNING - Not Found: /api/placeholder/600/400
+2025-10-18 04:13:17,596 - DEBUG - Converted retries value: 2 -> Retry(total=2, connect=None, read=None, redirect=None, status=None)
+2025-10-18 04:13:17,597 - DEBUG - Converted retries value: 2 -> Retry(total=2, connect=None, read=None, redirect=None, status=None)
+2025-10-18 04:13:17,598 - INFO - Geocoder initialized successfully
+2025-10-18 04:13:17,599 - DEBUG - Nominatim.geocode: https://nominatim.openstreetmap.org/search?q=Hubballi%2C+Karnataka&format=json&limit=1
+2025-10-18 04:13:17,604 - DEBUG - Starting new HTTPS connection (1): nominatim.openstreetmap.org:443
+2025-10-18 04:13:18,481 - DEBUG - https://nominatim.openstreetmap.org:443 "GET /search?q=Hubballi%2C+Karnataka&format=json&limit=1 HTTP/1.1" 200 452
+2025-10-18 04:13:18,486 - DEBUG - RateLimiter sleep(0.1115607000028831)
+2025-10-18 04:13:18,599 - DEBUG - Nominatim.geocode: https://nominatim.openstreetmap.org/search?q=Surat%2C+Gujarat&format=json&limit=1
+2025-10-18 04:13:19,468 - DEBUG - https://nominatim.openstreetmap.org:443 "GET /search?q=Surat%2C+Gujarat&format=json&limit=1 HTTP/1.1" 200 437
+2025-10-18 04:13:19,478 - DEBUG - Starting new HTTPS connection (1): api.openrouteservice.org:443
+2025-10-18 04:13:20,800 - DEBUG - https://api.openrouteservice.org:443 "POST /v2/directions/driving-car HTTP/1.1" 200 None
+2025-10-18 04:13:58,660 - WARNING - Not Found: /api/placeholder/600/400
+2025-10-18 04:15:30,123 - WARNING - Not Found: /api/placeholder/600/400
+2025-10-18 04:17:14,701 - WARNING - Not Found: /api/placeholder/600/400
+2025-10-18 04:19:11,987 - DEBUG - Converted retries value: 2 -> Retry(total=2, connect=None, read=None, redirect=None, status=None)
+2025-10-18 04:19:11,989 - DEBUG - Converted retries value: 2 -> Retry(total=2, connect=None, read=None, redirect=None, status=None)
+2025-10-18 04:19:11,989 - INFO - Geocoder initialized successfully
+2025-10-18 04:19:11,991 - DEBUG - Nominatim.geocode: https://nominatim.openstreetmap.org/search?q=Hubballi%2C+Karnataka&format=json&limit=1
+2025-10-18 04:19:11,998 - DEBUG - Starting new HTTPS connection (1): nominatim.openstreetmap.org:443
+2025-10-18 04:19:13,012 - DEBUG - https://nominatim.openstreetmap.org:443 "GET /search?q=Hubballi%2C+Karnataka&format=json&limit=1 HTTP/1.1" 200 452
+2025-10-18 04:19:13,014 - DEBUG - Nominatim.geocode: https://nominatim.openstreetmap.org/search?q=Surat%2C+Gujarat&format=json&limit=1
+2025-10-18 04:19:14,022 - DEBUG - https://nominatim.openstreetmap.org:443 "GET /search?q=Surat%2C+Gujarat&format=json&limit=1 HTTP/1.1" 200 437
+2025-10-18 04:19:14,025 - DEBUG - Starting new HTTPS connection (1): api.openrouteservice.org:443
+2025-10-18 04:19:15,370 - DEBUG - https://api.openrouteservice.org:443 "POST /v2/directions/driving-car HTTP/1.1" 200 None
+2025-10-18 04:19:54,853 - WARNING - Not Found: /api/placeholder/600/400
+2025-10-18 04:20:59,256 - DEBUG - connect_tcp.started host='api.phidata.com' port=443 local_address=None timeout=60 socket_options=None
+2025-10-18 04:20:59,578 - DEBUG - connect_tcp.complete return_value=<httpcore._backends.sync.SyncStream object at 0x000002941C079160>
+2025-10-18 04:20:59,578 - DEBUG - start_tls.started ssl_context=<ssl.SSLContext object at 0x000002941C129250> server_hostname='api.phidata.com' timeout=60
+2025-10-18 04:21:00,287 - DEBUG - start_tls.complete return_value=<httpcore._backends.sync.SyncStream object at 0x000002941C3DD450>
+2025-10-18 04:21:00,287 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-10-18 04:21:00,289 - DEBUG - send_request_headers.complete
+2025-10-18 04:21:00,289 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-10-18 04:21:00,289 - DEBUG - send_request_body.complete
+2025-10-18 04:21:00,289 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-10-18 04:21:00,565 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Fri, 17 Oct 2025 22:51:08 GMT'), (b'Content-Type', b'application/json'), (b'Content-Length', b'72'), (b'Connection', b'keep-alive'), (b'server', b'uvicorn')])
+2025-10-18 04:21:00,567 - INFO - HTTP Request: POST https://api.phidata.com/v1/telemetry/agent/run/create "HTTP/1.1 200 OK"
+2025-10-18 04:21:00,568 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-10-18 04:21:00,569 - DEBUG - receive_response_body.complete
+2025-10-18 04:21:00,569 - DEBUG - response_closed.started
+2025-10-18 04:21:00,569 - DEBUG - response_closed.complete
+2025-10-18 04:21:00,569 - DEBUG - close.started
+2025-10-18 04:21:00,571 - DEBUG - close.complete
+2025-10-18 05:28:49,522 - WARNING - Not Found: /api/placeholder/600/400
+2025-10-18 05:33:28,236 - INFO - G:\College Projects\try projects\HTF-I01\supplychain\settings.py changed, reloading.
+2025-10-18 05:35:40,182 - INFO - G:\College Projects\try projects\HTF-I01\visualization_app\migrations\0001_initial.py changed, reloading.
+2025-10-18 05:36:05,102 - INFO - G:\College Projects\try projects\HTF-I01\visualization_app\urls.py changed, reloading.
+2025-10-18 05:36:17,289 - INFO - G:\College Projects\try projects\HTF-I01\supplychain\settings.py changed, reloading.
+2025-10-18 05:37:28,239 - WARNING - Not Found: /api/placeholder/600/400
+2025-10-18 05:37:42,270 - ERROR - Internal Server Error: /forecast/
+Traceback (most recent call last):
+  File "C:\Users\prave\AppData\Roaming\Python\Python313\site-packages\django\template\backends\django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\prave\AppData\Roaming\Python\Python313\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\prave\AppData\Roaming\Python\Python313\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\prave\AppData\Roaming\Python\Python313\site-packages\django\template\base.py", line 1008, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\prave\AppData\Roaming\Python\Python313\site-packages\django\template\base.py", line 969, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\prave\AppData\Roaming\Python\Python313\site-packages\django\template\loader_tags.py", line 134, in render
+    compiled_parent = self.get_parent(context)
+  File "C:\Users\prave\AppData\Roaming\Python\Python313\site-packages\django\template\loader_tags.py", line 131, in get_parent
+    return self.find_template(parent, context)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\prave\AppData\Roaming\Python\Python313\site-packages\django\template\loader_tags.py", line 109, in find_template
+    template, origin = context.template.engine.find_template(
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        template_name,
+        ^^^^^^^^^^^^^^
+        skip=history,
+        ^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\prave\AppData\Roaming\Python\Python313\site-packages\django\template\engine.py", line 163, in find_template
+    raise TemplateDoesNotExist(name, tried=tried)
+django.template.exceptions.TemplateDoesNotExist: base.html
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\prave\AppData\Roaming\Python\Python313\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\prave\AppData\Roaming\Python\Python313\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "G:\College Projects\try projects\HTF-I01\forecast_app\views.py", line 135, in index
+    return render(request, 'forecast_app/index.html', context)
+  File "C:\Users\prave\AppData\Roaming\Python\Python313\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\prave\AppData\Roaming\Python\Python313\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\prave\AppData\Roaming\Python\Python313\site-packages\django\template\backends\django.py", line 109, in render
+    reraise(exc, self.backend)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\prave\AppData\Roaming\Python\Python313\site-packages\django\template\backends\django.py", line 130, in reraise
+    raise new from exc
+django.template.exceptions.TemplateDoesNotExist: base.html
+2025-10-18 05:37:57,457 - ERROR - Internal Server Error: /visualization/
+Traceback (most recent call last):
+  File "C:\Users\prave\AppData\Roaming\Python\Python313\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\prave\AppData\Roaming\Python\Python313\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "G:\College Projects\try projects\HTF-I01\visualization_app\views.py", line 20, in index
+    return render(request, 'visualization/index.html', {'datasets': datasets})
+  File "C:\Users\prave\AppData\Roaming\Python\Python313\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\prave\AppData\Roaming\Python\Python313\site-packages\django\template\loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "C:\Users\prave\AppData\Roaming\Python\Python313\site-packages\django\template\loader.py", line 19, in get_template
+    raise TemplateDoesNotExist(template_name, chain=chain)
+django.template.exceptions.TemplateDoesNotExist: visualization/index.html
+2025-10-18 05:40:55,987 - ERROR - Internal Server Error: /visualization/
+Traceback (most recent call last):
+  File "C:\Users\prave\AppData\Roaming\Python\Python313\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\prave\AppData\Roaming\Python\Python313\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "G:\College Projects\try projects\HTF-I01\visualization_app\views.py", line 20, in index
+    return render(request, 'visualization/index.html', {'datasets': datasets})
+  File "C:\Users\prave\AppData\Roaming\Python\Python313\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\prave\AppData\Roaming\Python\Python313\site-packages\django\template\loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "C:\Users\prave\AppData\Roaming\Python\Python313\site-packages\django\template\loader.py", line 19, in get_template
+    raise TemplateDoesNotExist(template_name, chain=chain)
+django.template.exceptions.TemplateDoesNotExist: visualization/index.html
+2025-10-18 05:41:56,758 - ERROR - Internal Server Error: /visualization/
+Traceback (most recent call last):
+  File "C:\Users\prave\AppData\Roaming\Python\Python313\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\prave\AppData\Roaming\Python\Python313\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "G:\College Projects\try projects\HTF-I01\visualization_app\views.py", line 20, in index
+    return render(request, 'visualization/index.html', {'datasets': datasets})
+  File "C:\Users\prave\AppData\Roaming\Python\Python313\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\prave\AppData\Roaming\Python\Python313\site-packages\django\template\loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "C:\Users\prave\AppData\Roaming\Python\Python313\site-packages\django\template\loader.py", line 19, in get_template
+    raise TemplateDoesNotExist(template_name, chain=chain)
+django.template.exceptions.TemplateDoesNotExist: visualization/index.html
+2025-10-18 05:46:34,179 - INFO - G:\College Projects\try projects\HTF-I01\visualization_app\__init__.py changed, reloading.
+2025-10-18 05:46:59,805 - INFO - G:\College Projects\try projects\HTF-I01\visualization_app\__init__.py changed, reloading.
+2025-10-18 05:47:58,956 - WARNING - Not Found: /api/placeholder/600/400
+2025-10-18 05:49:39,939 - ERROR - Internal Server Error: /visualization/api/upload/
+2025-10-18 06:34:15,479 - INFO - G:\College Projects\try projects\HTF-I01\visualization_app\__init__.py changed, reloading.
+2025-10-18 06:34:16,430 - INFO - G:\College Projects\try projects\HTF-I01\visualization_app\__init__.py changed, reloading.
+2025-10-18 06:34:32,319 - INFO - G:\College Projects\try projects\HTF-I01\visualization_app\__init__.py changed, reloading.
+2025-10-18 06:34:32,349 - INFO - G:\College Projects\try projects\HTF-I01\visualization_app\__init__.py changed, reloading.
+2025-10-18 06:34:49,044 - INFO - G:\College Projects\try projects\HTF-I01\visualization_app\__init__.py changed, reloading.
+2025-10-18 06:34:49,108 - INFO - G:\College Projects\try projects\HTF-I01\visualization_app\__init__.py changed, reloading.
+2025-10-18 06:36:13,010 - INFO - G:\College Projects\try projects\HTF-I01\supplychain\settings.py changed, reloading.
+2025-10-18 06:36:13,086 - INFO - G:\College Projects\try projects\HTF-I01\supplychain\settings.py changed, reloading.

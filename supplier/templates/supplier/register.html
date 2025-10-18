@@ -321,9 +321,9 @@
                             </div>
 
                             <div>
-                                <label for="wallet_address" class="block text-sm font-medium text-gray-700 mb-2">Ethereum Wallet Address</label>
-                                <input type="text" id="wallet_address" name="wallet_address" class="w-full px-3 py-2 border border-gray-300 rounded-md form-input" placeholder="0x...">
-                                <p class="text-xs text-gray-500 mt-1">Please enter a valid Ethereum wallet address (0x...)</p>
+                                <label for="wallet_address" class="block text-sm font-medium text-gray-700 mb-2">UPI ID</label>
+                                <input type="text" id="wallet_address" name="wallet_address" class="w-full px-3 py-2 border border-gray-300 rounded-md form-input" placeholder="username@paytm, phone@upi">
+                                <p class="text-xs text-gray-500 mt-1">Enter your UPI ID for receiving payments (e.g., username@paytm, phone@upi)</p>
                             </div>
 
                             <div>
@@ -433,19 +433,19 @@
                 });
             }
 
-            // Validate Ethereum wallet address format
+            // Validate UPI ID format
             const walletInput = document.querySelector('[id*="wallet_address"]');
             if (walletInput) {
                 walletInput.addEventListener('blur', function() {
                     const value = this.value.trim();
-                    if (value && (!value.startsWith('0x') || value.length !== 42)) {
+                    if (value && !value.includes('@')) {
                         this.classList.add('border-red-500');
                         let errorMsg = document.getElementById('wallet-error');
                         if (!errorMsg) {
                             errorMsg = document.createElement('p');
                             errorMsg.id = 'wallet-error';
                             errorMsg.classList.add('text-red-500', 'text-sm', 'mt-1');
-                            errorMsg.textContent = 'Please enter a valid Ethereum wallet address starting with 0x (42 characters total)';
+                            errorMsg.textContent = 'Please enter a valid UPI ID (e.g., username@paytm, phone@upi)';
                             this.parentNode.appendChild(errorMsg);
                         }
                     } else {

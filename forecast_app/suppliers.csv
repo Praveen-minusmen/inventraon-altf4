@@ -1,0 +1,7 @@
+supplier_id,item_name,delay_pct,avg_delay_days
+S01,Widget_A,12.5,1.2
+S02,Widget_A,8.2,0.9
+S03,Widget_A,15.3,2.1
+S04,Widget_B,10.4,1.0
+S05,Widget_B,6.8,0.7
+S06,Widget_B,14.1,2.5

@@ -1,0 +1,379 @@
+{% extends 'base.html' %}
+
+{% block title %}Logistics Tracking{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+<style>
+    .tracking-card {
+        transition: all 0.2s ease;
+    }
+    .tracking-card:hover {
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+    .progress-bar {
+        transition: width 0.5s ease;
+    }
+    .map-container {
+        min-height: 400px;
+        border-radius: 10px;
+        overflow: hidden;
+    }
+    .status-badge {
+        font-size: 0.875rem;
+        padding: 0.5rem 1rem;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Header -->
+<div class="card tracking-card mb-4">
+    <div class="card-body">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h1 class="h3 mb-2">
+                    <i class="fas fa-truck me-2 text-primary"></i>Logistics Tracking
+                </h1>
+                <p class="text-muted mb-0">Real-time delivery tracking and monitoring</p>
+            </div>
+            <div class="col-md-4 text-md-end">
+                <div class="mb-2">
+                    <small class="text-muted">Order ID</small>
+                    <div class="fw-bold">#{{ delivery.bid.id }}</div>
+                </div>
+                <span class="badge bg-primary status-badge">
+                    {{ delivery.get_status_display }}
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Left Column - Order Details -->
+    <div class="col-lg-4">
+        <!-- Order Information -->
+        <div class="card tracking-card h-100">
+            <div class="card-header bg-primary text-white">
+                <h5 class="card-title mb-0">
+                    <i class="fas fa-box me-2"></i>Order Information
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-12">
+                        <label class="form-label text-muted small">Product</label>
+                        <div class="fw-bold">{{ delivery.quote_request.product }}</div>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label text-muted small">Quantity</label>
+                        <div class="fw-bold">{{ delivery.quote_request.quantity }} {{ delivery.quote_request.unit }}</div>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label text-muted small">Delivery Address</label>
+                        <div class="fw-bold">{{ delivery.quote_request.manufacturer.city }}, {{ delivery.quote_request.manufacturer.state }}</div>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label text-muted small">Supplier</label>
+                        <div class="fw-bold">{{ delivery.bid.supplier.company_name }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Delivery Information -->
+        <div class="card tracking-card mt-4">
+            <div class="card-header bg-success text-white">
+                <h5 class="card-title mb-0">
+                    <i class="fas fa-info-circle me-2"></i>Delivery Information
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-12">
+                        <label class="form-label text-muted small">Estimated Delivery</label>
+                        <div class="fw-bold">
+                            {% if delivery.estimated_delivery_date %}
+                                {{ delivery.estimated_delivery_date|date:"M d, Y" }}
+                            {% else %}
+                                Calculating...
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label text-muted small">Actual Delivery</label>
+                        <div class="fw-bold">
+                            {% if delivery.actual_delivery_date %}
+                                {{ delivery.actual_delivery_date|date:"M d, Y" }}
+                            {% else %}
+                                Not delivered yet
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label text-muted small">Last Updated</label>
+                        <div class="fw-bold">{{ delivery.last_updated|date:"M d, Y H:i" }}</div>
+                    </div>
+                    {% if delivery.current_location %}
+                    <div class="col-12">
+                        <label class="form-label text-muted small">Current Location</label>
+                        <div class="fw-bold">{{ delivery.current_location }}</div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="card tracking-card mt-4">
+            <div class="card-header bg-warning text-dark">
+                <h5 class="card-title mb-0">
+                    <i class="fas fa-cogs me-2"></i>Actions
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    {% if is_supplier %}
+                        <a href="{% url 'logistics:start_logistics' delivery.bid.id %}" 
+                           class="btn btn-primary">
+                            <i class="fas fa-play me-2"></i>Start Logistics
+                        </a>
+                    {% endif %}
+                    
+                    {% if is_manufacturer and delivery.status != 'delivered' %}
+                        <a href="{% url 'logistics:mark_delivered' delivery.id %}" 
+                           class="btn btn-success">
+                            <i class="fas fa-check-circle me-2"></i>Mark as Delivered
+                        </a>
+                    {% endif %}
+                    
+                    <a href="{% url 'view_negotiation' delivery.bid.quote.id %}" 
+                       class="btn btn-outline-secondary">
+                        <i class="fas fa-arrow-left me-2"></i>Back to Negotiation
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Column - Tracking Map and Progress -->
+    <div class="col-lg-8">
+        <!-- Progress Bar -->
+        <div class="card tracking-card mb-4">
+            <div class="card-header bg-info text-white">
+                <h5 class="card-title mb-0">
+                    <i class="fas fa-chart-line me-2"></i>Delivery Progress
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row align-items-center mb-3">
+                    <div class="col">
+                        <span class="text-muted">Progress</span>
+                    </div>
+                    <div class="col-auto">
+                        <span id="progressPercentage" class="fw-bold text-primary">
+                            {% if delivery.status == 'pending' %}0%
+                            {% elif delivery.status == 'started' %}25%
+                            {% elif delivery.status == 'in_transit' %}50%
+                            {% elif delivery.status == 'delivered' %}100%
+                            {% else %}0%{% endif %}
+                        </span>
+                    </div>
+                </div>
+                <div class="progress mb-3" style="height: 10px;">
+                    <div id="progressBar" class="progress-bar bg-primary progress-bar" role="progressbar" 
+                         style="width: {% if delivery.status == 'pending' %}0%
+                                   {% elif delivery.status == 'started' %}25%
+                                   {% elif delivery.status == 'in_transit' %}50%
+                                   {% elif delivery.status == 'delivered' %}100%
+                                   {% else %}0%{% endif %}%">
+                    </div>
+                </div>
+                <div class="row text-center">
+                    <div class="col-3">
+                        <small class="text-muted">Pending</small>
+                    </div>
+                    <div class="col-3">
+                        <small class="text-muted">Started</small>
+                    </div>
+                    <div class="col-3">
+                        <small class="text-muted">In Transit</small>
+                    </div>
+                    <div class="col-3">
+                        <small class="text-muted">Delivered</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Map Container -->
+        <div class="card tracking-card mb-4">
+            <div class="card-header bg-success text-white">
+                <h5 class="card-title mb-0">
+                    <i class="fas fa-map-marker-alt me-2"></i>Live Location
+                </h5>
+            </div>
+            <div class="card-body p-0">
+                <div id="map" class="map-container">
+                    <div class="d-flex align-items-center justify-content-center h-100">
+                        <div class="text-center">
+                            <div class="spinner-border text-primary mb-3" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                            <p class="text-muted">Loading map...</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-3 bg-light">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <p class="mb-1">
+                                <strong>Current Location:</strong> 
+                                <span id="locationText">{{ delivery.current_location|default:"Location not available" }}</span>
+                            </p>
+                        </div>
+                        <div class="col-md-4 text-md-end">
+                            <small class="text-muted">
+                                Last updated: <span id="lastUpdate">{{ delivery.last_updated|date:"M d, Y H:i" }}</span>
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Status Timeline -->
+        <div class="card tracking-card">
+            <div class="card-header bg-secondary text-white">
+                <h5 class="card-title mb-0">
+                    <i class="fas fa-history me-2"></i>Status Timeline
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-marker bg-primary"></div>
+                        <div class="timeline-content">
+                            <h6 class="mb-1">Order Created</h6>
+                            <small class="text-muted">{{ delivery.quote_request.created_at|date:"M d, Y H:i" }}</small>
+                        </div>
+                    </div>
+                    
+                    {% if delivery.status != 'pending' %}
+                    <div class="timeline-item">
+                        <div class="timeline-marker bg-success"></div>
+                        <div class="timeline-content">
+                            <h6 class="mb-1">Logistics Started</h6>
+                            <small class="text-muted">{{ delivery.last_updated|date:"M d, Y H:i" }}</small>
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    {% if delivery.status == 'in_transit' or delivery.status == 'delivered' %}
+                    <div class="timeline-item">
+                        <div class="timeline-marker bg-warning"></div>
+                        <div class="timeline-content">
+                            <h6 class="mb-1">In Transit</h6>
+                            <small class="text-muted">Currently in progress</small>
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    {% if delivery.status == 'delivered' %}
+                    <div class="timeline-item">
+                        <div class="timeline-marker bg-success"></div>
+                        <div class="timeline-content">
+                            <h6 class="mb-1">Delivered</h6>
+                            <small class="text-muted">{{ delivery.actual_delivery_date|date:"M d, Y H:i" }}</small>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+<script>
+let map;
+let currentLocation = null;
+
+// Initialize map
+function initMap() {
+    map = L.map('map').setView([20.5937, 78.9629], 5); // Default to India
+    
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap contributors'
+    }).addTo(map);
+    
+    // Add marker for current location if available
+    {% if delivery.current_location %}
+    // You can add coordinates here if available
+    // map.setView([lat, lng], 13);
+    // L.marker([lat, lng]).addTo(map).bindPopup('Current Location');
+    {% endif %}
+}
+
+// Auto-refresh location data
+function refreshLocationData() {
+    // This would typically make an AJAX call to get updated location data
+    // For now, we'll just update the display with current data
+    console.log('Refreshing location data...');
+}
+
+// Initialize everything when page loads
+document.addEventListener('DOMContentLoaded', function() {
+    initMap();
+    
+    // Refresh location data every 30 seconds
+    setInterval(refreshLocationData, 30000);
+    
+    // Initial load
+    refreshLocationData();
+});
+</script>
+
+<style>
+.timeline {
+    position: relative;
+    padding-left: 2rem;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 0.75rem;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #dee2e6;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 1.5rem;
+}
+
+.timeline-marker {
+    position: absolute;
+    left: -2rem;
+    top: 0.25rem;
+    width: 1rem;
+    height: 1rem;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 2px #dee2e6;
+}
+
+.timeline-content {
+    background: #f8f9fa;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    border-left: 3px solid #3b82f6;
+}
+</style>
+{% endblock %}

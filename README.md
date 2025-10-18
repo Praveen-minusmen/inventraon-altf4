@@ -6,11 +6,11 @@ A next-generation platform designed to optimize supply chain operations by combi
 
 ## 🚀 Key Features
 
-### 🔐 Blockchain-Powered Escrow System
+### 💳 UPI-Powered Payment System
 
-* Secure smart contract-based escrow mechanism for B2B transactions
+* Secure UPI-based payment mechanism for B2B transactions
 * 50/50 payment split: advance and final release logic
-* MetaMask integration for Ethereum-based payments
+* UPI integration for seamless Indian payment processing
 * Penalty deduction system to enforce contractual terms
 
 ### 🔄 Manufacturer-Supplier Matching Platform
@@ -46,7 +46,7 @@ A next-generation platform designed to optimize supply chain operations by combi
 | Layer          | Technology                                  |
 | -------------- | ------------------------------------------- |
 | **Backend**    | Django 5.1.7, Python                        |
-| **Blockchain** | Ethereum, Smart Contracts, Web3.js          |
+| **Payment**     | UPI, QR Code Verification, UTR Tracking      |
 | **AI/ML**      | Google Gemini AI, Phidata                   |
 | **Database**   | SQLite with SQLAlchemy                      |
 | **Frontend**   | HTML, Tailwind CSS, JavaScript              |
@@ -80,8 +80,7 @@ A next-generation platform designed to optimize supply chain operations by combi
 1. **Clone the repo**
 
    ```bash
-   git clone https://github.com/Siddharth-Basale/HTF-I01.git
-   cd HTF-I01
+   
    ```
 
 2. **Install dependencies**

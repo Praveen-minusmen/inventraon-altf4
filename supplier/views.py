@@ -275,10 +275,10 @@ def edit_profile(request):
             messages.error(request, "All required fields must be filled")
             return render(request, 'supplier/edit_profile.html', {'supplier': supplier})
 
-        # Validate wallet address format
-        if not wallet_address.startswith('0x') or len(wallet_address) != 42:
+        # Validate UPI ID format
+        if not wallet_address or '@' not in wallet_address:
             messages.error(
-                request, "Please enter a valid Ethereum wallet address (should start with 0x and be 42 characters long)")
+                request, "Please enter a valid UPI ID (e.g., username@paytm, phone@upi)")
             return render(request, 'supplier/edit_profile.html', {'supplier': supplier})
 
         # Update supplier fields

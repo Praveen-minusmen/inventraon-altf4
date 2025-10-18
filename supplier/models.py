@@ -14,7 +14,7 @@ class Supplier(models.Model):
     website = models.URLField(blank=True)
     phone_number = models.CharField(max_length=20)
     key_services = models.TextField()
-    wallet_address = models.CharField(max_length=42, blank=True, null=True)
+    wallet_address = models.CharField(max_length=100, blank=True, null=True, help_text="UPI ID for payments")
     
     review_count = models.PositiveIntegerField(default=0)
     average_rating = models.DecimalField(max_digits=3, decimal_places=2, default=0.0)

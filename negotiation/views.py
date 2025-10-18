@@ -175,15 +175,15 @@ def accept_negotiation(request, negotiation_id):
     quote.status = 'awarded'
     quote.save()
     
-    # Get supplier's wallet address
-    supplier_wallet_address = bid.supplier.wallet_address
+    # Get supplier's UPI ID
+    supplier_upi_id = bid.supplier.wallet_address
     
-    if not supplier_wallet_address:
-        messages.warning(request, "Supplier hasn't set a wallet address yet. Please ask them to complete their profile.")
+    if not supplier_upi_id:
+        messages.warning(request, "Supplier hasn't set a UPI ID yet. Please ask them to complete their profile.")
         return redirect('view_negotiation', negotiation_id=negotiation.id)
     
     # Redirect to payment gateway with necessary parameters
-    return redirect(reverse('payment_gateway') + f'?supplier_address={supplier_wallet_address}&amount={bid.bid_amount}&supplier_name={bid.supplier.company_name}')
+    return redirect(reverse('payment_gateway') + f'?supplier_address={supplier_upi_id}&amount={bid.bid_amount}&supplier_name={bid.supplier.company_name}')
 
 @login_required
 def reject_negotiation(request, negotiation_id):

@@ -247,7 +247,7 @@
                         {% if supplier.wallet_address %}
                         <div>
                             <p class="text-gray-600 mb-2">
-                                <strong>Ethereum Wallet Address:</strong>
+                                <strong>UPI ID:</strong>
                             </p>
                             <div class="bg-teal-50 p-4 rounded-lg">
                                 <span id="wallet-address" class="wallet-address">
@@ -258,15 +258,15 @@
                                 </button>
                             </div>
                             <p class="text-sm text-gray-500 mt-2">
-                                This is the address where you'll receive payments
+                                This is your UPI ID for receiving payments
                             </p>
                         </div>
                         {% else %}
                         <div class="bg-teal-50 p-4 rounded-lg">
-                            <p class="text-gray-800">No wallet address registered</p>
+                            <p class="text-gray-800">No UPI ID registered</p>
                             <a href="{% url 'supplier_edit_profile' %}"
                                class="text-teal-600 hover:text-teal-800 mt-2 inline-block">
-                                Add Wallet Address
+                                Add UPI ID
                             </a>
                         </div>
                         {% endif %}
